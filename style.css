@@ -165,7 +165,7 @@ main {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 90px 10px 120px;
+  padding: 75px 5px 80px;
   box-sizing: border-box;
 }
 
@@ -335,10 +335,15 @@ footer {
   bottom: 0;
   left: 0;
   width: 100%;
-  padding: 1rem;
+  padding: 0.3rem 0.5rem 0.2rem;
   text-align: center;
   z-index: 10;
-  background: linear-gradient(to top, rgba(15, 15, 26, 0.7), transparent);
+  background: transparent;
+  pointer-events: none;
+}
+
+footer > * {
+  pointer-events: auto;
 }
 
 .controls-hint {
@@ -647,15 +652,28 @@ kbd {
     font-size: 1.5rem;
   }
   
+footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 0.2rem 0.5rem 0.1rem;
+  text-align: center;
+  z-index: 10;
+  pointer-events: none;
+}
+
+footer > * {
+  pointer-events: auto;
+}
   footer {
-    background: rgba(10, 10, 15, 0.85);
-    padding: 0.5rem 0.75rem;
-    padding-bottom: 0.75rem;
+    background: transparent;
+    padding: 0.15rem 0.5rem 0.1rem;
   }
   
   .hint {
-    font-size: 0.65rem;
-    margin-top: 0.25rem;
+    font-size: 0.5rem;
+    margin-top: 0.1rem;
   }
   
   .settings-content {
@@ -670,21 +688,22 @@ kbd {
     height: auto;
   }
   
-  /* Controles táctiles más compactos */
+  /* Controles táctiles ultra compactos */
   .touch-controls {
-    transform: scale(0.75);
-    margin: 0.25rem 0;
-    gap: 0.25rem;
+    transform: scale(0.6);
+    margin: 0.1rem 0;
+    gap: 0.15rem;
   }
   
   .touch-btn {
-    width: 42px;
-    height: 42px;
-    font-size: 1.1rem;
+    width: 35px;
+    height: 35px;
+    font-size: 0.9rem;
+    border-width: 1.5px;
   }
   
   .touch-center {
-    width: 42px;
-    height: 42px;
+    width: 35px;
+    height: 35px;
   }
 }
