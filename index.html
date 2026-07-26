@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Snake Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🐍 Snake</h1>
+      
+      <!-- Botón de menú de configuraciones -->
+      <button id="settings-btn" class="icon-btn" title="Configuraciones">
+        ⚙️
+      </button>
+      
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-label">Puntuación</span>
+          <span id="score" class="stat-value">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Récord</span>
+          <span id="high-score" class="stat-value">0</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <canvas id="game-canvas"></canvas>
+
+      <div id="overlay" class="overlay">
+        <div class="overlay-content">
+          <h2 id="overlay-title">🐍 Snake Game</h2>
+          
+          <!-- Selector de dificultad -->
+          <div class="difficulty-selector">
+            <p class="difficulty-label">Selecciona la dificultad:</p>
+            <div class="difficulty-buttons">
+              <button class="diff-btn" data-speed="180" data-name="Fácil">😊 Fácil</button>
+              <button class="diff-btn active" data-speed="140" data-name="Medio">🤔 Medio</button>
+              <button class="diff-btn" data-speed="100" data-name="Difícil">😈 Difícil</button>
+            </div>
+          </div>
+          
+          <p id="overlay-message" class="mt-2">Usa las flechas o WASD para jugar</p>
+          <button id="start-btn" class="btn mt-2">Jugar</button>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="controls-hint">
+        <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd>
+        <span>o</span>
+        <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>
+      </div>
+      
+      <!-- Controles táctiles para móviles -->
+      <div class="touch-controls">
+        <button class="touch-btn touch-up" data-dir="up">▲</button>
+        <div class="touch-row">
+          <button class="touch-btn touch-left" data-dir="left">◄</button>
+          <button class="touch-btn touch-center"></button>
+          <button class="touch-btn touch-right" data-dir="right">►</button>
+        </div>
+        <button class="touch-btn touch-down" data-dir="down">▼</button>
+      </div>
+      
+      <p class="hint">
+        <kbd>ESPACIO</kbd> Pausar | <kbd>M</kbd> Audio | <kbd>ESC</kbd> Menú
+      </p>
+    </footer>
+  </div>
+  
+  <!-- Panel de Configuraciones -->
+  <div id="settings-panel" class="settings-panel">
+    <div class="settings-content">
+      <h2>⚙️ Configuraciones</h2>
+      
+      <div class="setting-item">
+        <div class="setting-info">
+          <span class="setting-label">🔊 Sonido</span>
+          <span id="sound-status" class="setting-status">Activado</span>
+        </div>
+        <button id="toggle-sound" class="toggle-btn active">ON</button>
+      </div>
+      
+      <div class="setting-item">
+        <div class="setting-info">
+          <span class="setting-label">🎵 Música de fondo</span>
+          <span id="music-status" class="setting-status">Activada</span>
+        </div>
+        <button id="toggle-music" class="toggle-btn active">ON</button>
+      </div>
+      
+      <div class="divider"></div>
+      
+      <div class="setting-item">
+        <div class="setting-info">
+          <span class="setting-label">📊 Estadísticas</span>
+          <span class="setting-status">Puntuación: <span id="settings-score">0</span></span>
+        </div>
+      </div>
+      
+      <div class="setting-item">
+        <div class="setting-info">
+          <span class="setting-label">🏆 Récord</span>
+          <span class="setting-status" id="settings-high-score">0</span>
+        </div>
+      </div>
+      
+      <div class="divider"></div>
+      
+      <button id="exit-game" class="exit-btn">
+        🚪 Salir del Juego
+      </button>
+      
+      <button id="close-settings" class="close-btn">Cerrar</button>
+    </div>
+  </div>
+
+  <!-- Audio files (provide your own .mp3 files) -->
+  <audio id="audio-eat" src="eat.mp3" preload="auto"></audio>
+  <audio id="audio-game-over" src="over-game.mp3" preload="auto"></audio>
+  <audio id="audio-background" src="background.mp3" preload="auto" loop></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
