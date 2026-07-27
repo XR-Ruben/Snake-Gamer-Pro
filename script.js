@@ -24,7 +24,7 @@ class SnakeGame {
 
     // Difficulty elements
     this.diffButtons = document.querySelectorAll('.diff-btn');
-    this.selectedDifficulty = 140; // Default: Medio
+    this.selectedDifficulty = 180; // Default: Medio (más lento)
 
     // Audio elements
     this.audio = {
@@ -86,6 +86,11 @@ class SnakeGame {
         this.selectedDifficulty = parseInt(btn.dataset.speed);
       });
     });
+    
+    // Actualizar velocidades más lentas
+    this.diffButtons[0].dataset.speed = '250'; // Fácil
+    this.diffButtons[1].dataset.speed = '180'; // Medio
+    this.diffButtons[2].dataset.speed = '120'; // Difícil
   }
 
   setupTouchControls() {
